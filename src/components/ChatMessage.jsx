@@ -4,7 +4,7 @@ import ChatbotIcon from "./ChatbotIcon";
 export default function ChatMessage({ chat }) {
   return (
     <div className={`${chat.role === "model" ? "bot" : "user"}-message`}>
-      {chat.role == "model" && <ChatbotIcon />}
+      {chat.role === "model" && <ChatbotIcon />}
       <p className="message-text">{chat.text}</p>
     </div>
   );

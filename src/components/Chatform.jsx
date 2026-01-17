@@ -1,6 +1,10 @@
 import React, { useRef } from "react";
 
-export default function Chatform({ setChatHistory }) {
+export default function Chatform({
+  chatHistory,
+  setChatHistory,
+  generateBotResponse,
+}) {
   const inputRef = useRef();
 
   const handleFormSubmit = (e) => {
@@ -9,11 +13,10 @@ export default function Chatform({ setChatHistory }) {
     if (!userMessage) return;
     inputRef.current.value = "";
 
+    const newUserMessage = { role: "user", text: userMessage };
+
     //Update the chatHistory with User's history
-    setChatHistory((history) => [
-      ...history,
-      { role: "user", text: userMessage },
-    ]);
+    setChatHistory((history) => [...history, newUserMessage]);
 
     //add a thinking placeholder for bot
     setTimeout(() => {
@@ -21,7 +24,12 @@ export default function Chatform({ setChatHistory }) {
         ...history,
         { role: "model", text: "Thinking..." },
       ]);
-    }, 600);
+      // call the function to generate the bot's response
+      generateBotResponse([
+        ...chatHistory,
+        { role: "user", content: userMessage },
+      ]);
+    }, 100);
   };
 
   return (
@@ -34,7 +42,7 @@ export default function Chatform({ setChatHistory }) {
           required
           className="message-input"
         />
-        <button className="fa-solid fa-arrow-up"></button>
+        <button type="submit" className="fa-solid fa-arrow-up"></button>
       </form>
     </>
   );
