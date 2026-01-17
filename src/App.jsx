@@ -1,7 +1,11 @@
-import ChatbotIcon1 from "./components/ChatbotIcon1";
 import ChatbotIcon from "./components/ChatbotIcon";
+import Chatform from "./components/Chatform";
+import ChatMessage from "./components/ChatMessage";
+import { useState } from "react";
 
 function App() {
+  const [chatHistory, setChatHistory] = useState([]);
+
   return (
     <>
       <div className="container">
@@ -9,7 +13,7 @@ function App() {
           {/* Chatbot Header */}
           <div className="chat-header">
             <div className="chat-info">
-              <ChatbotIcon1 />
+              <ChatbotIcon />
               <h1 className="font-medium">Chatbot</h1>
             </div>
             <button className="fa-solid fa-angle-down text-white "></button>
@@ -22,25 +26,14 @@ function App() {
                 Hi there👋 <br /> How can i help you?
               </p>
             </div>
-            <div className="user-message">
-              <p className="message-text">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Sapiente voluptatem porro asperiores itaque illo nulla pariatur
-                eligendi corrupti exercitationem sed.
-              </p>
-            </div>
+            {/* Render the chathistory dynamically */}
+            {chatHistory.map((chat, index) => (
+              <ChatMessage key={index} chat={chat} />
+            ))}
           </div>
           {/* Chatbot Footer */}
           <div className="chat-footer">
-            <form action="#" className="chat-form">
-              <input
-                type="text"
-                placeholder="Message..."
-                required
-                className="message-input"
-              />
-              <button className="fa-solid fa-arrow-up"></button>
-            </form>
+            <Chatform setChatHistory={setChatHistory} />
           </div>
         </div>
       </div>

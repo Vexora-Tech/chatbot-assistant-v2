@@ -83,7 +83,7 @@ body {
 
 /* Container - Responsive width */
 .container {
-  width: 100%;
+  width: 400px;
   max-width: min(28rem, calc(100vw - 2rem));
   margin-inline: auto;
 }

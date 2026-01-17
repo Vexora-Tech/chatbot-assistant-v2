@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function ChatbotIcon1() {
+export default function ChatbotIcon() {
   return (
     <svg
       className="h-10 w-10 bg-purple-600 rounded-full p-1 fill-white shrink-0 self-end"
