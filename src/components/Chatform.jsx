@@ -14,6 +14,14 @@ export default function Chatform({ setChatHistory }) {
       ...history,
       { role: "user", text: userMessage },
     ]);
+
+    //add a thinking placeholder for bot
+    setTimeout(() => {
+      setChatHistory((history) => [
+        ...history,
+        { role: "model", text: "Thinking..." },
+      ]);
+    }, 600);
   };
 
   return (
